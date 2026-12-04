@@ -52,7 +52,7 @@ tracks (qbittorrent), `playcount` is lastfm-only.
   what's already in the DB — no re-scan needed to tighten the threshold.
 - **Last.fm source prefers a shared mirror over the API**: `scan.py`'s
   `sync_lastfm` checks `lastfm_mirror_client.available(LASTFM_SCROBBLES_DB)`
-  first — if tumtumpa's `lastfm-scrobbles` service has populated the
+  first — if tumtumpa's `scrobbles` service has populated the
   `lastfm_data` volume (`/data/lastfm_stats.db`, Last.fm + ListenBrainz
   already deduplicated by that service, see its
   `services/dieta_sonora/estadisticas/lastfm/extraer_scrobbles.py`), it reads
@@ -68,8 +68,7 @@ tracks (qbittorrent), `playcount` is lastfm-only.
   code was bootstrapped from it.
 - `../music-fuzzy/modules/submodules/muspy/muspy_manager.py` — the
   known-working Muspy API auth pattern this project's `muspy_client.py` follows.
-- `../tumtumpa` — the orchestration repo (its actual GitHub remote is
-  `volteret4/repeat-one` — "tumtumpa" is just the local directory nickname,
-  don't confuse it with this project) that runs all these sibling web apps
+- `../tumtumpa` — the orchestration repo (GitHub `volteret4/tumtumpa`,
+  formerly `repeat-one`; don't confuse it with this project) that runs all these sibling web apps
   in production via git submodules + docker-compose + reverse proxy. This
   project is wired in as `services/artist-sync`.

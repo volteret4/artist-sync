@@ -34,7 +34,7 @@ AIRSONIC_PASSWORD     = os.environ.get("AIRSONIC_PASSWORD", "")
 AIRSONIC_API_VERSION  = os.environ.get("AIRSONIC_API_VERSION", "1.15.0")
 
 # Last.fm — si el espejo compartido de tumtumpa esta disponible (servicio
-# lastfm-scrobbles, volumen lastfm_data montado en /data), scan.py lo usa en
+# scrobbles, volumen lastfm_data montado en /data), scan.py lo usa en
 # vez de llamar a la API: mas rapido, sin limite de paginacion, e incluye
 # escuchas de ListenBrainz que la API de Last.fm no ve. LASTFM_API_KEY/
 # LASTFM_USERNAME quedan como fallback para cuando no hay espejo (ej. esta

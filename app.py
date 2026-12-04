@@ -67,7 +67,7 @@ _HAS_SECRETS = any(v.get("secret") for v in VARS_SPEC)
 # artist-sync-scan en docker-compose.yml) y que ya usa /api/sync más abajo
 # -- duplicado a propósito, el contenedor no puede leer las labels de
 # docker-compose.yml en runtime. Entra en el tier "actualizar todos" de
-# index/app.py, después de lastfm-scrobbles (lee lastfm_data si existe).
+# index/app.py, después de scrobbles (lee lastfm_data si existe).
 JOBS = [
     {"id": "artist-sync-scan", "label": "Sincronizar (Muspy/Airsonic/qBittorrent/Last.fm)",
      "cmd": ["python3", os.path.join(os.path.dirname(os.path.abspath(__file__)), "scan.py")],
