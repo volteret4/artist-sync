@@ -1,8 +1,10 @@
 """Resuelve el MBID de un artista por nombre — necesario para poder seguirlo en
 Muspy cuando viene de Airsonic/qBittorrent/Last.fm sin MBID conocido."""
 import requests
+import os
+MB_WS = os.environ.get("MB_BASE_URL", "http://127.0.0.1:8800/ws/2")  # mb_proxy (~/gits/pollo/mb_proxy)
 
-SEARCH_URL = "https://musicbrainz.org/ws/2/artist/"
+SEARCH_URL = MB_WS + "/artist/"
 
 
 def search_mbid(artist_name, contact_email="admin@localhost"):
