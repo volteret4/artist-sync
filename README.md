@@ -6,10 +6,12 @@ Comparador interactivo de artistas entre **Muspy** (seguidos), **Airsonic**
 sitio y decidir a cuáles seguir o dejar de seguir en Muspy — que es la fuente
 que luego consumen tus bots.
 
-## Setup
+**[Instalación](#instalación)** · **[Uso](#uso)** · [Documentación](https://volteret4.github.io/docs/proyectos/artist-sync/)
+
+## Configuración
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt   # solo si no usas Docker
 ```
 
 Variables de entorno (via `.env` local, o `.encrypted.env` + sops si se
@@ -67,6 +69,10 @@ Cualquier fuente sin credenciales se omite en el escaneo sin dar error.
 
 ## Uso
 
+En la web, pulsa **↻ Sincronizar** para leer las fuentes. La tabla enseña en cuáles está cada artista, y desde ella puedes seguirlo o dejar de seguirlo en Muspy.
+
+Sin Docker, desde la terminal:
+
 ```bash
 python scan.py            # sincroniza las 4 fuentes en artist_sync.db
 python scan.py --only muspy,lastfm   # solo algunas
@@ -102,10 +108,10 @@ También puede lanzarse la sincronización desde la propia web (botón
   vengan de ListenBrainz (el espejo ya las deduplica entre sí). Si no existe,
   cae al cliente de API de siempre (`LASTFM_API_KEY`/`LASTFM_USERNAME`).
 
-## Instalación con Docker Compose
+## Instalación
 
 ```bash
-cp .env.example .env
+git clone https://github.com/volteret4/artist-sync.git && cd artist-sync && cp .env.example .env
 ```
 
 Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
@@ -113,6 +119,8 @@ Rellena `.env` (credenciales y carpetas de tu equipo) y arranca:
 ```bash
 docker compose up -d --build
 ```
+
+Se abre en <http://localhost:5022>.
 
 Los datos que genera (bases, cachés) se quedan en esta misma carpeta, fuera de git.
 
